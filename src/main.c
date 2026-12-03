@@ -4,7 +4,9 @@
 
 int main(void){
 
-    List l = pre_tokenization(strip("1 + log(2x) = 3"));
+    char* input = strip("sin(cos(2)+tan(3*4))-log(5)=0");
+    List l = pre_tokenization(input);
+    free(input);
     if (l == NULL){
         printf("Error: exit with 1");
         exit(1);

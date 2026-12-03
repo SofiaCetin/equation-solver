@@ -8,14 +8,15 @@ const char OPERANDS[] = "+-*/=";
 char* new_empty_str(void){
     char* res = malloc(sizeof(char));
     if (res == NULL){
-        return NULL;
+        ERROR("malloc: Failed to create a new string.");
     }
     res[0] = '\0';
     return res;
 }
+
 int count_char(const char* s, char c){
     if (s == NULL){
-        return -1;
+        ERROR("NULL value");
     }
     int res = 0;
     while(*s != '\0'){
@@ -29,13 +30,13 @@ int count_char(const char* s, char c){
 
 int any_c_in(const char* str, const char* input){
     if (str == NULL || input == NULL){
-        return 0;
+        ERROR("NULL value");
     }
     size_t i;
     size_t len = str_len(str);
     while(*input != '\0'){
         for(i = 0; i < len; i++){
-            if (*(str + i) == *input){
+            if (str[i] == *input){
                 return 1;
             }
         }
@@ -47,7 +48,7 @@ int any_c_in(const char* str, const char* input){
 
 size_t str_len(const char* s){
     if (s == NULL){
-        return 0;
+        ERROR("NULL value");
     }
     size_t i;
     for (i = 0; s[i] != '\0'; i++)
@@ -55,72 +56,129 @@ size_t str_len(const char* s){
     return i;
 }
 
-char* str_add(char* dest, const char c){
+char* cons_c(char* dest, const char c){
     if (dest == NULL){
-        return NULL;
+        ERROR("NULL value");
+    }
+
+    size_t len = str_len(dest);
+    char* res = realloc(dest, len + 2);
+    if (res == NULL){
+        ERROR("malloc: Failed to create a new string.");
+    }
+
+    for (size_t i = len + 1; i > 0; i--){
+        res[i] = res[i - 1];
+    }
+
+    res[0] = c;
+    return res;
+}
+
+char* cons_str(char* dest, const char* input){
+    // Condition: dest != input
+    if (dest == NULL || input == NULL){
+        ERROR("NULL value");
+    }
+
+    size_t len_dest = str_len(dest);
+    size_t len_input = str_len(input);
+
+    char* res = realloc(dest, len_dest + len_input + 1);
+    if (res == NULL){
+        ERROR("realloc: New value is NULL.");
+    }
+    for (size_t j = len_dest + len_input + 1; j > len_input; j--) {
+        res[j - 1] = res[j - len_input - 1];
+    }
+    for (size_t i = 0; i < len_input; i++){
+        res[i] = input[i];
+    }
+    return res;
+}
+
+char* append_c(char* dest, const char c){
+    if (dest == NULL){
+        ERROR("NULL value");
     }
     size_t len = str_len(dest);
 
     char* res = realloc(dest, len + 2);
     if (res == NULL){
-        return NULL;
+        ERROR("realloc: New value is NULL.");
     }
     res[len] = c;
-    res[len+1] = '\0';
+    res[len + 1] = '\0';
 
     return res;
 }
 
-/* Don't think we need this function anymore. Will prob delete that later
-char* detect_number(const char* expr){
-    if (expr == NULL){
-        return NULL;
+char* append_str(char* dest, const char* input){
+    if (dest == NULL || input == NULL){
+        ERROR("NULL value");
     }
 
-    char* res = new_empty_str();
-    if (res == NULL){
-        return NULL;
-    };
+    size_t len = str_len(dest);
+    size_t final_len = len + str_len(input);
+    size_t i = len;
 
-    while(*(expr) != '\0' && count_char(NUMBERS, *expr) != 0){
-        char* new = str_add(res, *(expr));
-        if (new == NULL){
-            free(res);
-            return NULL;
-        }
-        res = new;
-        expr++;
+    char* res = realloc(dest, len + str_len(input) + 1);
+    if (res == NULL){
+        ERROR("realloc: New value is NULL");
+    }
+    for (; i <= final_len; i++, input++){
+        res[i] = *input;
     }
     return res;
 }
-*/
 
-char* strip(char* str){
-    if (str == NULL){
-        return NULL;
+char* str_remove(char* dest, size_t pos){
+    if (dest == NULL || pos >= str_len(dest)){
+        ERROR("NULL value");
     }
-    char* res = new_empty_str();
+    for (; pos < str_len(dest); pos++){
+        dest[pos] = dest[pos + 1];
+    }
+    char* res = realloc(dest, str_len(dest) + 1);
     if (res == NULL){
-        return NULL;
+        ERROR("realloc: New value is NULL");
     }
-    while(*(str) != '\0'){
-        if (*(str) != ' '){
-            char* new = str_add(res, *(str));
-            if (new == NULL){
-                free(res);
-                return NULL;
-            }
-            res = new;
+
+    return res;
+}
+
+char* strip(const char* str){
+    if (str == NULL)
+        ERROR("NULL value");
+
+    int len = 0;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] != ' ')
+            len++;
+    }
+
+    char* res = malloc(len + 1);
+    if (res == NULL)
+        ERROR("malloc: Failed to create a new string.");
+
+    int j = 0;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] != ' '){
+            res[j] = str[i];
+            j++;
         }
-        str++;
     }
+
+    res[j] = '\0';
     return res;
 }
 
 char* char_to_str(char c){
     char* res = malloc(2 * sizeof(char));
     if (res == NULL){
-        return NULL;
+        ERROR("malloc: Failed to create a new string.");
     }
 
     res[0] = c;
@@ -130,6 +188,10 @@ char* char_to_str(char c){
 }
 
 char str_to_char(char* str){
+    if (str == NULL || str_len(str) < 1){
+        free(str);
+        return '\0';
+    }
     char res = str[0];
     free(str);
     return res;
@@ -137,7 +199,7 @@ char str_to_char(char* str){
 
 int str_ends_with(const char* str, const char* input){
     if (str == NULL || input == NULL || str_len(str) < str_len(input)){
-        return -1;
+        ERROR("INPUT is greater than STR.");
     }
 
     size_t string_len = str_len(str);
@@ -153,8 +215,55 @@ int str_ends_with(const char* str, const char* input){
     return 1;
 }
 
+char* remove_end_of_str(char* str, const char* input){
+    if (str == NULL || input == NULL){
+        ERROR("NULL value");
+    }
+
+    if (str_ends_with(str, input) != 1){
+        ERROR("STR does not end with INPUT");
+    }
+        
+    size_t i = str_len(str) - str_len(input);
+    str[i] = '\0';
+    char* res = realloc(str, str_len(str) + 1);
+    if (res == NULL){
+        ERROR("realloc: New value is NULL");
+    }
+
+    return res;
+}
+
+char* get_end_of_str(char* str, const char* input){
+    if (str == NULL || input == NULL){
+        ERROR("NULL value");
+    }
+
+    if (!str_ends_with(str, input)){
+        ERROR("STR does not end with INPUT.");
+    }
+
+    char* res = malloc((str_len(input) + 1) * sizeof(char));
+    if (res == NULL){
+        ERROR("malloc: Failed to create a new string.");
+    }
+
+    size_t j = 0;
+    size_t i = str_len(str) - str_len(input);
+    for (; i <= str_len(str); i++){
+        res[j] = str[i];
+        j++;
+    }
+
+    return res;
+}
+
 int str_cmp(const char* a, const char* b){
-    if (a == NULL || b == NULL || str_len(a) != str_len(b)){
+    if (a == NULL || b == NULL){
+        ERROR("NULL value");
+    }
+
+    if (str_len(a) != str_len(b)){
         return 0;
     }
     for (size_t i = 0; i <= str_len(a); i++){
@@ -166,5 +275,8 @@ int str_cmp(const char* a, const char* b){
 }
 
 int hasOneEqualSymbol(char* str){
+    if (str == NULL){
+        ERROR("NULL value");
+    }
     return count_char(str, '=') == 1;
 }

@@ -1,4 +1,5 @@
 #include "list.h"
+#include "mystr.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -17,7 +18,29 @@ List new_list(void){
 
 int isListEmpty(List l){
     return l->next == l;
-};
+}
+
+void new_element_at(struct TokenCell* element, char* str, Token type){
+    if (element == NULL){
+        ERROR("NULL element");
+    }
+    struct TokenCell* to_add = malloc(sizeof(*to_add));
+    if (to_add == NULL){
+        ERROR("malloc: Failed to create a new element.");
+    }
+
+    to_add->type = type;
+    char* value = new_empty_str();
+    if (value == NULL){
+        ERROR("NULL value");
+    }
+    to_add->value = append_c(value, '*');
+    struct TokenCell* tmp = element->next;
+    to_add->next = tmp;
+    to_add->prev = element;
+    element->next = to_add;
+    tmp->prev = to_add;
+}
 
 void append(List l, char* value, Token type){
     if (l == NULL){
@@ -54,7 +77,7 @@ void show_list(List l){
         current = current->next;
     }
     printf("%s(%u)]\n", current->value, current->type);
-};
+}
 
 void delete_element(struct TokenCell* element){
     if (element == NULL){
@@ -63,12 +86,10 @@ void delete_element(struct TokenCell* element){
 
     struct TokenCell* next = element->next;
     struct TokenCell* prev = element->prev;
-    if (next == NULL && prev == NULL){
-        free(element);
-        return;
-    }
+    
     prev->next = next;
     next->prev = prev;
+    free(element->value);
     free(element);
     element = NULL;
 }
@@ -80,6 +101,7 @@ void delete_list(List* l){
     struct TokenCell* current = (*l)->next;
     while (current != *l){
         struct TokenCell* next = current->next;
+        free(current->value);
         free(current);
         current = next;
     }
