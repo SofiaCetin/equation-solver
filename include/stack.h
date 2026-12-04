@@ -1,7 +1,6 @@
 #ifndef STACK_H_
 #define STACK_H_
 
-
 typedef struct Stack{
     char value;
     struct Stack* next;

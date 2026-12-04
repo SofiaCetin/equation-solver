@@ -2,7 +2,6 @@
 #define PARSER_H_
 
 #include "lexer.h"
-#include "mystr.h"
 #include "math_lib.h"
 
 void classify_tokens(List l);

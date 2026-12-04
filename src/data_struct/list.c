@@ -1,5 +1,6 @@
 #include "list.h"
 #include "mystr.h"
+#include "error.h"
 #include <stdlib.h>
 #include <stdio.h>
 

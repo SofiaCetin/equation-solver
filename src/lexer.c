@@ -1,5 +1,6 @@
 #include "lexer.h"
 #include "mystr.h"
+#include "error.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>

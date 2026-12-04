@@ -1,4 +1,5 @@
 #include "mystr.h"
+#include "error.h"
 #include <stdlib.h>
 
 const char NUMBERS[] = ".0123456789";

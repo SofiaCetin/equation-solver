@@ -1,4 +1,8 @@
 #include "parser.h"
+#include "error.h"
+#include "list.h"
+#include "mystr.h"
+#include "math_lib.h"
 #include <stdlib.h>
 
 void classify_tokens(List l){

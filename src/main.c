@@ -1,6 +1,8 @@
 #include "lexer.h"
 #include "parser.h"
+#include "mystr.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 int main(void){
 

@@ -3,12 +3,6 @@
 
 #include <stdio.h>
 
-#define ERROR(msg) do { \
-    fprintf(stderr, "[ERROR] %s:%d (%s) : %s\n", \
-        __FILE__, __LINE__, __func__, msg); \
-    exit(EXIT_FAILURE); \
-} while (0)
-
 extern const char NUMBERS[];
 extern const char ALPHABET[];
 extern const char OPERANDS[];
