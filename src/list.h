@@ -23,7 +23,7 @@ typedef enum {
 
     /* 
     After syntax has been successfully checked, 
-    we can name the chars with more accurate tokens,
+    we can name some of the chars with more accurate tokens,
     as following:
     */
 
@@ -31,11 +31,6 @@ typedef enum {
     T_CONSTANT, // i7
     T_FUNCTION, // i8
     T_EQUAL,    // i9
-    T_SUM,      // i10
-    T_MINUS,    // i11
-    T_MULT,     // i12
-    T_DIV,      // i13
-    T_POW       // i14
 
 }Token;
 

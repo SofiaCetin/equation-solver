@@ -30,11 +30,7 @@ void new_element_at(struct TokenCell* element, char* str, Token type){
     }
 
     to_add->type = type;
-    char* value = new_empty_str();
-    if (value == NULL){
-        ERROR("NULL value");
-    }
-    to_add->value = append_c(value, '*');
+    to_add->value = str;
     struct TokenCell* tmp = element->next;
     to_add->next = tmp;
     to_add->prev = element;

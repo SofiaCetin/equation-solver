@@ -17,18 +17,18 @@ void classify_tokens(List l){
                 const MathFunction* func = ends_with_any(current->value, FUNCTIONS);
 
                 if (func != NULL){
-
+                    // Function
                     char* func_str = get_end_of_str(current->value, func->name);
-                    struct TokenCell* opening = current->next;
-                    current->value = remove_end_of_str(current->value, func->name);
-                    opening->value = cons_str(opening->value, func_str);
-                    free(func_str);
-                    if (current->value[0] == '\0'){
-                        delete_element(current);
-                        current = opening;
+                    if (str_len(current->value) > str_len(func_str)){
+                        current->value = remove_end_of_str(current->value, func->name);
+                        new_element_at(current, func_str, 8);
                     }
-                    group_func(opening);
-
+                    else{
+                        current->type = 8;
+                    }
+                }
+                else{
+                    // Separate each alpha by a multiplication
                 }
             }
             else if (current->next->type != 5 && current->next != l){
@@ -47,39 +47,6 @@ void classify_tokens(List l){
     }
 
 }
-
-
-void group_func(struct TokenCell* element){
-    // We expect the list to have a good syntax, especially on parenthesis
-    if (element == NULL){
-        ERROR("NULL value");
-    }
-
-    int l_par = 1;
-    int r_par = 0;
-
-    struct TokenCell* current = element->next;
-
-    do {
-        if (current == NULL){
-            ERROR("Unexpected end of token list");
-        }
-        if (current->type == 3){
-            l_par++;
-        }
-
-        if (current->type == 4){
-            r_par++;
-        }
-        element->value = append_str(element->value, current->value);
-        struct TokenCell* next = current->next;
-        delete_element(current);
-        current = next;
-
-    } while(l_par != r_par);
-
-}
-
 
 const MathFunction* ends_with_any(const char* str, const MathFunction* l){
     if (str == NULL || l == NULL){

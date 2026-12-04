@@ -129,23 +129,3 @@ void group_same_type(struct TokenCell* element, int steps){
         current = next;
     }
 }
-
-/*
-int check_parentheses(char* expr){
-    if (expr == NULL){
-        ERROR("NULL value.");
-    }
-    
-    int l_par = 0;
-    int r_par = 0;
-    for (; *expr != '\0'; expr++){
-        if (*expr == '('){
-            l_par++;
-        }
-
-        if(*expr == ')'){
-            r_par++;
-        }
-    }
-}
-*/
