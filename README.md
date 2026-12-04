@@ -23,7 +23,7 @@ Utils:
 
 ### Main architecture
 
-The architecture is structured by 3 different parts, each playing an important role in recognizing and solving an equation.
+The architecture is structured by 3 different parts, each playing an important part in recognizing and solving an equation.
 
 **Lexer** -> All functions related to pre-tokenization steps, such as creating a list based on the string, containing the most elementary mathematical tokens, such as T_NUMBER, T_ALPHA and T_OPERATOR.
 
