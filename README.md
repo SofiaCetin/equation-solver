@@ -12,3 +12,21 @@ Before starting anything related to the engine, we need to figure out elementary
 
 **list.h**: Provides doubly linked lists with dummies, which will greatly simplify dynamic operations on the token list.
 
+**math_lib.h**: Provides or convert mathematical functions(basic or defined by the user) to make them compatible with the program.
+
+**stack.h**: Provides structures related to stacks, useful for the parentheses matching algorithm.
+
+
+### Main architecture
+
+The architecture is structured by 3 different parts, each playing an important role in recognizing and solving an equation.
+
+**Lexer** -> All functions related to pre-tokenization steps, such as creating a list based on the string, containing the most elementary mathematical tokens, such as T_NUMBER, T_ALPHA and T_OPERATOR.
+
+We also check if all of the characters/symbols of the string are existing in the mathematical language. For instance, the equation "2x+$=5" would be rejected, because "$" is an undefined character in mathematics.
+
+**Parser** -> At first, more in-depth tokenization of the list. We provide more precise tokens such as T_FUNCTION, T_CONSTANT, T_VARIABLE. The distinction of alpha chars describing functions(based on the FUNCTION table), constants(based on the CONSTANTS table) and variables is made. 
+We're now able to check if the equation has a correct mathematical syntax. This is another step where the equation could possibly be rejected.
+Then, if the equation has a valid syntax, we build the syntax tree associated with the expression.
+
+**Solver** ->
