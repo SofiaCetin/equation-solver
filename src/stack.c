@@ -47,6 +47,20 @@ int isStackEmpty(Stack* top){
     return top == NULL;
 }
 
+void freeStack(Stack** top){
+    if (top == NULL || *top == NULL){
+        return;
+    }
+
+    Stack* current_top = *top;
+    while (current_top != NULL){
+        Stack* next = current_top->next;
+        free(current_top);
+        current_top = next;
+    }
+    *top = NULL;
+}
+
 void show_stack(Stack* top){
     if (top == NULL){
         return;
