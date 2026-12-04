@@ -8,13 +8,17 @@ This program written in C aims at solving equations of different types(quadratic
 
 Before starting anything related to the engine, we need to figure out elementary functions, and moreover structures that will be used in our program. You can find right below more description about the modules.
 
-**mystr.h**: Shares all functions related to char and strings. Needed for the most basic form where our equation will start -> as a string input.
+Data structures:
 
 **list.h**: Provides doubly linked lists with dummies, which will greatly simplify dynamic operations on the token list.
 
+**stack.h**: Provides structures related to stacks, useful for the parentheses matching algorithm.
+
+Utils:
+
 **math_lib.h**: Provides or convert mathematical functions(basic or defined by the user) to make them compatible with the program.
 
-**stack.h**: Provides structures related to stacks, useful for the parentheses matching algorithm.
+**mystr.h**: Shares all functions related to char and strings. Needed for the most basic form where our equation will start -> as a string input.
 
 
 ### Main architecture
