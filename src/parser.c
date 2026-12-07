@@ -1,6 +1,7 @@
 #include "parser.h"
 #include "error.h"
 #include "list.h"
+#include "stack.h"
 #include "mystr.h"
 #include "math_lib.h"
 #include <stdlib.h>
@@ -10,13 +11,38 @@ int valid_brackets(List l){
     if (l == NULL){
         ERROR("List null");
     }
-    return 1;
+
+    Stack* stack = NULL;
+
+    struct TokenCell* current = l->next;
+    while (current != l){
+        if (current->type == T_LPAR){
+            stack = push(stack, *current->value);
+        }
+
+        if (current->type == T_RPAR){
+            char stack_pop = pop(&stack);
+            if (stack_pop == '\0'){
+                ERROR("Unopened bracket.");
+            }
+
+        }
+        current = current->next;
+    }
+    return peek(stack) == '\0';
 }
 
 void classify_tokens(List l){
     if (l == NULL || isListEmpty(l)){
-        ERROR("Liste NULL ou vide");
-        return;
+        ERROR("Liste NULL.");
+    }
+
+    if (isListEmpty(l)){
+        ERROR("Liste vide.");
+    }
+
+    if (!valid_brackets(l)){
+        ERROR("Unbalanced brackets.");
     }
 
     struct TokenCell* current = l->next;

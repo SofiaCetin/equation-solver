@@ -4,9 +4,14 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int main(void){
+int main(int argc, char* argv[]){
 
-    char* input = strip("2x(a+b)(c+d)");
+    if (argc <= 1 || argc > 2){
+        printf("usage: ./equation-solver EQUATION");
+        return 1;
+    }
+
+    char* input = strip(argv[1]);
     List l = pre_tokenization(input);
     free(input);
     if (l == NULL){

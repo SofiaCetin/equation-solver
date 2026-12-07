@@ -1,22 +1,11 @@
 #include "stack.h"
 #include "error.h"
 #include <stdlib.h>
-#include <stdio.h>
-
-Stack* init_stack(char value){
-    Stack* res = malloc(sizeof(*res));
-    if (res == NULL){
-        ERROR("malloc: Failed to create a stack.");
-    }
-    res->value = value;
-    res->next = NULL;
-    return res;
-}
 
 Stack* push(Stack* top, char value){
     Stack* new_top = malloc(sizeof(*new_top));
     if (new_top == NULL){
-        return top;
+        ERROR("malloc: Failed to create stack.");
     }
 
     new_top->value = value;
