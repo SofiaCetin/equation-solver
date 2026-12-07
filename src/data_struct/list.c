@@ -1,8 +1,6 @@
 #include "list.h"
-#include "mystr.h"
 #include "error.h"
 #include <stdlib.h>
-#include <stdio.h>
 
 List new_list(void){
     List l;
@@ -88,7 +86,6 @@ void delete_element(struct TokenCell* element){
     next->prev = prev;
     free(element->value);
     free(element);
-    element = NULL;
 }
 
 void delete_list(List* l){

@@ -1,6 +1,10 @@
-CC = gcc
+CC = clang
 
-CFLAGS = -Wall -Wextra -Werror -Iinclude
+CFLAGS = -Wall -Wextra -Werror -Iinclude -g -O0 \
+         -fsanitize=address \
+         -fno-omit-frame-pointer
+
+LDFLAGS = -fsanitize=address
 
 SRC = src/main.c \
       src/lexer.c \
@@ -18,7 +22,7 @@ NAME = equation-solver
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $(NAME)
+	$(CC) $(OBJ) $(LDFLAGS) -o $(NAME)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

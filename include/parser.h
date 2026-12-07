@@ -4,8 +4,9 @@
 #include "lexer.h"
 #include "math_lib.h"
 
+int valid_brackets(List l);
 void classify_tokens(List l);
 const MathFunction* ends_with_any(const char* str, const MathFunction* l);
-void group_func(struct TokenCell* element);
+struct TokenCell* implicit_mult_alpha(struct TokenCell* element);
 
 #endif

@@ -6,7 +6,7 @@
 
 int main(void){
 
-    char* input = strip("sin(cos(2)+tan(3*4))-log(5)=0");
+    char* input = strip("2x(a+b)(c+d)");
     List l = pre_tokenization(input);
     free(input);
     if (l == NULL){

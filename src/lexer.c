@@ -1,7 +1,6 @@
 #include "lexer.h"
 #include "mystr.h"
 #include "error.h"
-#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -30,6 +29,7 @@ Token pre_token_type(char c){
 }
 
 List pre_tokenization(char* expr){
+    
     if (expr == NULL){
         ERROR("NULL value");
     }
@@ -80,7 +80,7 @@ void tokenization(List l){
         }
 
         // Search for successive types and group them to make the parsing easier(except parenthesis and operands)
-        int steps = detect_same_type(current);
+        int steps = detect_same_type(l, current);
         if (steps > 1 && current->type != T_LPAR && current->type != T_RPAR && current->type != T_OPERAND){
             group_same_type(current, steps);
         }
@@ -96,20 +96,23 @@ void tokenization(List l){
     }
 }
 
-int detect_same_type(struct TokenCell* element){
+int detect_same_type(List l, struct TokenCell* element){
     /* one char after should return 1, 
     a number of n chars after should return n.
     basically tolds the tokenization function how many chars
     to group with the first char */
 
+    if (l == NULL){
+        ERROR("List null");
+    }
+
     if (element == NULL){
         ERROR("Element null");
-        return -1;
     }
 
     int res = 0;
     struct TokenCell* current = element;
-    while(current != NULL && current->type == element->type){
+    while(current != l && current->type == element->type){
         res++;
         current = current->next;
     }

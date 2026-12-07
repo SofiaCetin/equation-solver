@@ -6,15 +6,6 @@ const char NUMBERS[] = ".0123456789";
 const char ALPHABET[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const char OPERANDS[] = "+-*/=";
 
-char* new_empty_str(void){
-    char* res = malloc(sizeof(char));
-    if (res == NULL){
-        ERROR("malloc: Failed to create a new string.");
-    }
-    res[0] = '\0';
-    return res;
-}
-
 int count_char(const char* s, char c){
     if (s == NULL){
         ERROR("NULL value");
@@ -58,6 +49,7 @@ size_t str_len(const char* s){
 }
 
 char* cons_c(char* dest, const char c){
+    // Adds c at the start of dest
     if (dest == NULL){
         ERROR("NULL value");
     }
@@ -78,6 +70,7 @@ char* cons_c(char* dest, const char c){
 
 char* cons_str(char* dest, const char* input){
     // Condition: dest != input
+    // Adds input at the start of dest
     if (dest == NULL || input == NULL){
         ERROR("NULL value");
     }
@@ -99,6 +92,7 @@ char* cons_str(char* dest, const char* input){
 }
 
 char* append_c(char* dest, const char c){
+    // Adds c at the end of dest
     if (dest == NULL){
         ERROR("NULL value");
     }
@@ -115,6 +109,7 @@ char* append_c(char* dest, const char c){
 }
 
 char* append_str(char* dest, const char* input){
+    // Adds input at the end of dest
     if (dest == NULL || input == NULL){
         ERROR("NULL value");
     }
@@ -134,6 +129,7 @@ char* append_str(char* dest, const char* input){
 }
 
 char* str_remove(char* dest, size_t pos){
+    // Remove the char at the pos
     if (dest == NULL || pos >= str_len(dest)){
         ERROR("NULL value");
     }
@@ -149,6 +145,7 @@ char* str_remove(char* dest, size_t pos){
 }
 
 char* strip(const char* str){
+    // Removes every space
     if (str == NULL)
         ERROR("NULL value");
 
@@ -188,17 +185,8 @@ char* char_to_str(char c){
     return res;
 }
 
-char str_to_char(char* str){
-    if (str == NULL || str_len(str) < 1){
-        free(str);
-        return '\0';
-    }
-    char res = str[0];
-    free(str);
-    return res;
-}
-
 int str_ends_with(const char* str, const char* input){
+    // Checks if str ends with input
     if (str == NULL || input == NULL || str_len(str) < str_len(input)){
         ERROR("INPUT is greater than STR.");
     }
@@ -217,6 +205,8 @@ int str_ends_with(const char* str, const char* input){
 }
 
 char* remove_end_of_str(char* str, const char* input){
+    // Condition: input is at the end of str
+    // Remove input from str
     if (str == NULL || input == NULL){
         ERROR("NULL value");
     }
@@ -235,7 +225,9 @@ char* remove_end_of_str(char* str, const char* input){
     return res;
 }
 
-char* get_end_of_str(char* str, const char* input){
+
+char* get_end_of_str(const char* str, const char* input){
+    // Get end of str
     if (str == NULL || input == NULL){
         ERROR("NULL value");
     }
@@ -260,6 +252,7 @@ char* get_end_of_str(char* str, const char* input){
 }
 
 int str_cmp(const char* a, const char* b){
+    // a == b ?
     if (a == NULL || b == NULL){
         ERROR("NULL value");
     }
