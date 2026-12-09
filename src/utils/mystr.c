@@ -274,3 +274,18 @@ int hasOneEqualSymbol(char* str){
     }
     return count_char(str, '=') == 1;
 }
+
+char* str_dup(const char* str){
+    size_t len_str = str_len(str);
+
+    char* res = malloc((len_str + 1) * sizeof(char));
+    if (res == NULL){
+        ERROR("malloc: Failed to create string.");
+    }
+
+    for (size_t i = 0; i < len_str + 1; i++){
+        *(res + i) = *(str + i);
+    }
+
+    return res;
+}
