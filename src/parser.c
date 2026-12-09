@@ -17,19 +17,19 @@ int valid_brackets(List l){
     struct TokenCell* current = l->next;
     while (current != l){
         if (current->type == T_LPAR){
-            stack = push(stack, *current->value);
+            stack = push(stack, current);
         }
 
         if (current->type == T_RPAR){
-            char stack_pop = pop(&stack);
-            if (stack_pop == '\0'){
+            struct TokenCell* stack_pop = pop(&stack);
+            if (stack_pop == NULL){
                 ERROR("Unopened bracket.");
             }
 
         }
         current = current->next;
     }
-    return peek(stack) == '\0';
+    return isStackEmpty(stack);
 }
 
 void classify_tokens(List l){
@@ -64,48 +64,7 @@ void classify_tokens(List l){
                 break;
 
             case T_ALPHA: {
-
-                const MathFunction* func = ends_with_any(current->value, FUNCTIONS);
-                if (func != NULL){
-                    // If we recognise a function inside the T_ALPHA element
-                    if (current->next->type == T_LPAR){
-                        // ex ["log" (T_ALPHA), "(" (T_LPAR), ...]
-                        char* func_str = get_end_of_str(current->value, func->name);
-                        if (str_len(current->value) > str_len(func_str)){
-                            /* ex ["alog" (T_ALPHA), "(" (T_LPAR), ...] 
-                               -> ["a" (T_ALPHA),"*" (T_OPERATOR), "log" (T_FUNCTION), "(" (T_LPAR), ...] */
-                            current->value = remove_end_of_str(current->value, func->name);
-                            new_element_at(current, char_to_str('*'), T_OPERAND);
-                            new_element_at(current, func_str, T_FUNCTION);
-                        }
-                        else{
-                            /* ex ["log" (T_ALPHA), "(" (T_LPAR), ...] 
-                               -> ["log" (T_FUNCTION), "(" (T_LPAR), ...] */
-                            current->type = T_FUNCTION;
-                        }
-                        free(func_str);
-                    }
-                    else{
-                        // ex ["log" (T_ALPHA), "anything but an opening bracket" (...) , ...]
-                        ERROR("Missing function argument(s)");
-                    }
-                }
-                else{
-                    // If we don't recognise a function inside the T_ALPHA element, each letter inside is treated as a variable
-                    if (str_len(current->value) > 1){
-                        /* ex ["a" (T_ALPHA), "b" (T_ALPHA), "c"(T_ALPHA)]
-                           -> ["a" (T_ALPHA),"*" (T_OPERATOR), "b" (T_ALPHA),"*" (T_OPERATOR), "c"(T_ALPHA)] */
-                        struct TokenCell* new = implicit_mult_alpha(current);
-                        current = new;
-
-                    }
-                    if (current->next->type == T_LPAR || current->next->type == T_NUMBER){
-                        /* ex ["x" (T_ALPHA), "(" (T_LPAR), ...] 
-                           -> ["x" (T_ALPHA), "*" (T_OPERATOR), "(" (T_LPAR)] */
-                        new_element_at(current, char_to_str('*'), T_OPERAND);
-                    }
-
-                }
+                current = parse_alpha(current);
                 break;
             }
 
@@ -132,12 +91,42 @@ void classify_tokens(List l){
                     ERROR("Invalid operator arguments");
                 }
                 break;
-
+            
+            case T_FUNCTION:
+                break;
+                
             default:
-
+                    printf("Unknown token: type=%d, value=%s\n",
+                current->type, current->value);
                 ERROR("Unknown token");
         }
         current = current->next;
+    }
+}
+
+struct TokenCell* parse_alpha(struct TokenCell* element){
+    const MathFunction* func = ends_with_any(element->value, FUNCTIONS);
+    if (func != NULL && str_len(element->value) == str_len(func->name) && element->next->type == T_LPAR){
+        // If the alpha is only made of the function name
+        element->type = T_FUNCTION;
+        return element->next;
+    }
+
+    else if(func != NULL && str_len(element->value) > str_len(func->name) && element->next->type == T_LPAR){
+        // If there are other alpha in front of the function
+        element->value = remove_end_of_str(element->value, func->name);
+        new_element_at(element, str_dup(func->name), T_FUNCTION);
+        new_element_at(element, char_to_str('*'), T_OPERAND);
+        struct TokenCell* end = implicit_mult_alpha(element);
+        return end->next->next->next;
+    }
+    else if(func != NULL && element->next->type != T_LPAR){
+        ERROR("Missing function arguments.");
+    }
+
+    else{
+        struct TokenCell* end = implicit_mult_alpha(element);
+        return end;
     }
 }
 
@@ -148,7 +137,7 @@ const MathFunction* ends_with_any(const char* str, const MathFunction* l){
 
     size_t len_str = str_len(str);
 
-    for (int i = 0; i < LIST_LENGTH - 1; i++){
+    for (int i = 0; i < FUNCTIONS_LIST_LENGTH; i++){
         if (len_str < str_len((l + i) -> name)){
             continue;
         }
@@ -156,7 +145,6 @@ const MathFunction* ends_with_any(const char* str, const MathFunction* l){
             return l + i;
         }
     }
-
     
     return NULL;
 }
@@ -185,4 +173,112 @@ struct TokenCell* implicit_mult_alpha(struct TokenCell* element){
 
     free(original);
     return current;
+}
+
+Node* parse_expression(struct TokenCell** current){
+    Node* left = parse_term(current);
+
+    while ((*current)->type == T_OPERAND && ((*current)->value[0] == '+' || (*current)->value[0] == '-')){
+
+        struct TokenCell* op = *current;
+        *current = (*current)->next;
+
+        Node* right = parse_term(current);
+
+        Node* parent = create_node(op);
+        parent->left = left;
+        parent->right = right;
+
+        left = parent;
+    }
+    return left;
+}
+
+Node* parse_term(struct TokenCell** current) {
+    Node* left = parse_factor(current);
+
+    while ((*current)->type == T_OPERAND &&
+           ((*current)->value[0] == '*' ||
+            (*current)->value[0] == '/')) {
+
+        struct TokenCell* op = *current;
+        *current = (*current)->next;
+
+        Node* right = parse_factor(current);
+
+        Node* parent = create_node(op);
+        parent->left = left;
+        parent->right = right;
+
+        left = parent;
+    }
+
+    return left;
+}
+
+Node* parse_factor(struct TokenCell** current) {
+    if ((*current)->type == T_FUNCTION) {
+        struct TokenCell* func = *current;
+        *current = (*current)->next;
+
+        if ((*current)->type != T_LPAR) {
+            ERROR("Expected opening parenthesis after function.");
+        }
+
+        *current = (*current)->next;
+
+        Node* argument = parse_expression(current);
+
+        if ((*current)->type != T_RPAR) {
+            ERROR("Expected closing parenthesis after function argument.");
+        }
+
+        *current = (*current)->next;
+
+        Node* parent = create_node(func);
+        parent->left = argument;
+
+        return parent;
+    }
+
+    if ((*current)->type == T_OPERAND &&
+        (*current)->value[0] == '-'){
+        
+        struct TokenCell* op = *current;
+        *current = (*current)->next;
+        Node* operand = parse_factor(current);
+        Node* parent = create_node(op);
+        parent->left = operand;
+        return parent;
+    }
+    if ((*current)->type == T_NUMBER ||(*current)->type == T_ALPHA) {
+        Node* node = create_node(*current);
+        *current = (*current)->next;
+        return node;
+    }
+
+    if ((*current)->type == T_LPAR) {
+        *current = (*current)->next;
+        Node* node = parse_expression(current);
+        if ((*current)->type != T_RPAR) {
+            ERROR("Expected closing parenthesis.");
+        }
+
+        *current = (*current)->next;
+        return node;
+    }
+
+    ERROR("Expected a number.");
+}
+
+Node* parse(List tokens) {
+    struct TokenCell* current = tokens->next;
+
+    Node* root = parse_expression(&current);
+
+    if (current != tokens) {
+        ERROR("Unexpected token after expression.");
+    }
+
+    return root;
 }
