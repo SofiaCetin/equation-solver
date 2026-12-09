@@ -1,7 +1,8 @@
 #ifndef MATH_LIB_H
 #define MATH_LIB_H
 
-#define LIST_LENGTH 10
+#define FUNCTIONS_LIST_LENGTH 13
+#define CONSTANTS_LIST_LENGTH 1
 
 typedef long double Real;
 
@@ -28,5 +29,6 @@ Real cfminl(const Real *args);
 Real cfmaxl(const Real *args);
 
 extern const MathFunction FUNCTIONS[];
+extern const MathConstant CONSTANTS[];
 
 #endif
