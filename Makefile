@@ -11,6 +11,7 @@ SRC = src/main.c \
       src/parser.c \
       src/data_struct/list.c \
       src/data_struct/stack.c \
+      src/data_struct/tree.c \
       src/utils/math_lib.c \
       src/utils/mystr.c
 
