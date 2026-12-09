@@ -2,7 +2,7 @@
 #include "error.h"
 #include <stdlib.h>
 
-Stack* push(Stack* top, char value){
+Stack* push(Stack* top, void* value){
     Stack* new_top = malloc(sizeof(*new_top));
     if (new_top == NULL){
         ERROR("malloc: Failed to create stack.");
@@ -14,21 +14,21 @@ Stack* push(Stack* top, char value){
     return new_top;
 }
 
-char pop(Stack** top){
+void* pop(Stack** top){
     if (top == NULL || *top == NULL){
-        return '\0';
+        return NULL;
     }
 
     Stack* current_top = *top;
-    char res = current_top->value;
+    void* res = current_top->value;
     *top = current_top->next;
     free(current_top);
     return res;
 }
 
-char peek(Stack* top){
+void* peek(Stack* top){
     if (top == NULL){
-        return '\0';
+        return NULL;
     }
     return top->value;
 }
@@ -51,7 +51,7 @@ void freeStack(Stack** top){
     *top = NULL;
 }
 
-void show_stack(Stack* top){
+void show_str_stack(Stack* top){
     if (top == NULL){
         return;
     }
@@ -59,9 +59,9 @@ void show_stack(Stack* top){
     Stack* current = top;
     printf("TOP - ");
     while (current->next != NULL){
-        printf("%c->", current->value);
+        printf("%c->", *(char *)current->value);
         current = current->next;
     }
-    printf("%c", current->value);
+    printf("%c", *(char *)current->value);
     printf(" - BOTTOM\n");
 }
