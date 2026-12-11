@@ -90,6 +90,26 @@ void classify_tokens(List l){
                 if (current->next->type == T_OPERAND || current->next->type == T_RPAR){
                     ERROR("Invalid operator arguments");
                 }
+
+                if (*current->value == '+'){
+                    current->type = T_SUM;
+                }
+
+                if (*current->value == '-'){
+                    current->type = T_SUB;
+                }
+
+                if (*current->value == '*'){
+                    current->type = T_MULT;
+                }
+
+                if (*current->value == '/'){
+                    current->type = T_DIV;
+                }
+
+                if (*current->value == '='){
+                    current->type = T_EQUAL;
+                }
                 break;
             
             case T_FUNCTION:
@@ -178,7 +198,7 @@ struct TokenCell* implicit_mult_alpha(struct TokenCell* element){
 Node* parse_expression(struct TokenCell** current){
     Node* left = parse_term(current);
 
-    while ((*current)->type == T_OPERAND && ((*current)->value[0] == '+' || (*current)->value[0] == '-')){
+    while ((*current)->type == T_SUM || (*current)->type == T_SUB){
 
         struct TokenCell* op = *current;
         *current = (*current)->next;
@@ -197,9 +217,7 @@ Node* parse_expression(struct TokenCell** current){
 Node* parse_term(struct TokenCell** current) {
     Node* left = parse_factor(current);
 
-    while ((*current)->type == T_OPERAND &&
-           ((*current)->value[0] == '*' ||
-            (*current)->value[0] == '/')) {
+    while ((*current)->type == T_MULT || (*current)->type == T_DIV){
 
         struct TokenCell* op = *current;
         *current = (*current)->next;
@@ -241,8 +259,7 @@ Node* parse_factor(struct TokenCell** current) {
         return parent;
     }
 
-    if ((*current)->type == T_OPERAND &&
-        (*current)->value[0] == '-'){
+    if ((*current)->type == T_SUB){
         
         struct TokenCell* op = *current;
         *current = (*current)->next;

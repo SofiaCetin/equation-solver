@@ -25,6 +25,10 @@ typedef enum {
     T_CONSTANT, // i7
     T_FUNCTION, // i8
     T_EQUAL,    // i9
+    T_SUM,      // i10
+    T_MULT,     // i11
+    T_SUB,      // i12
+    T_DIV       // i13
 
 }Token;
 
