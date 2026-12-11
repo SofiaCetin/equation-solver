@@ -37,7 +37,7 @@ Then, if the equation has a valid syntax, we build the syntax tree associated wi
 
 ### Parsing model
 
-The method of parsing used in this program is called *Recursive Descent Parsing*. We use three functions representing different levels of priority: parse_expression(for the beginning and parentheses), parse_term(for * and /) and parse_factor(for functions, numbers, or any other atomic token). We communicate through these functions with the help of cursors pointing towards the element we're analysing, and with recursive calls between the three functions. Thus, we are able to build a syntax tree respecting the priority in mathematics operations.
+The method of parsing used in this program is called *Recursive Descent Parsing*. We use three functions representing different levels of priority: parse_expression(for the beginning and parentheses), parse_term(for * and /) and parse_factor(for functions, numbers, or any other atomic element). We communicate through these functions with the help of cursors pointing towards the element we're analysing, and with recursive calls between the three functions. Thus, we are able to build a syntax tree respecting the priority in mathematics operations, and the notion of associativity.
 
 ### Solving
 
