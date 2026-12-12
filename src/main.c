@@ -1,6 +1,7 @@
 #include "lexer.h"
 #include "parser.h"
 #include "mystr.h"
+#include "solver.h"
 #include <stdlib.h>
 
 int main(int argc, char* argv[]){
@@ -23,6 +24,9 @@ int main(int argc, char* argv[]){
     classify_tokens(l);
     show_list(l);
     Node* root = parse(l);
+    print_ast(root);
+    simplify(root);
+    printf("\n");
     print_ast(root);
     free_ast(root);
     delete_list(&l);

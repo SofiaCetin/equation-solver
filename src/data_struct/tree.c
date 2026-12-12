@@ -40,7 +40,9 @@ void free_ast(Node* root){
 }
 
 void print_ast(Node* root) {
-    if (root == NULL) return;
+    if (root == NULL){
+        return;
+    }
 
     printf("[%s", root->value->value);
 

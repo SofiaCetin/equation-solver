@@ -23,5 +23,6 @@ char* get_end_of_str(const char* str, const char* input);
 int str_cmp(const char* a, const char* b);
 int hasOneEqualSymbol(char* str);
 char* str_dup(const char* str);
+double string_to_double(char* value);
 
 #endif

@@ -289,3 +289,29 @@ char* str_dup(const char* str){
 
     return res;
 }
+
+double string_to_double(char* str){
+    if (str == NULL){
+        ERROR("NULL string.");
+    }
+    double result = 0.0;
+    int i = 0;
+
+    while (str[i] >= '0' && str[i] <= '9') {
+        result = result * 10 + (str[i] - '0');
+        i++;
+    }
+
+    if (str[i] == '.') {
+        i++;
+        double factor = 0.1;
+
+        while (str[i] >= '0' && str[i] <= '9') {
+            result += (str[i] - '0') * factor;
+            factor *= 0.1;
+            i++;
+        }
+    }
+
+    return result;
+}

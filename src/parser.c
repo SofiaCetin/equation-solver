@@ -289,9 +289,32 @@ Node* parse_factor(struct TokenCell** current) {
 }
 
 Node* parse(List tokens) {
+    if (tokens == NULL){
+        ERROR("NULL list.");
+    }
+
+    if (isListEmpty(tokens)){
+        ERROR("Empty list.");
+    }
     struct TokenCell* current = tokens->next;
 
-    Node* root = parse_expression(&current);
+    Node* root = create_node(NULL);
+    root->left = parse_expression(&current);
+
+    if (current->type != T_EQUAL){
+        ERROR("Expression is not an equation.");
+    }
+
+    struct TokenCell* equal = current;
+    root->value = equal;
+
+    if (current->next == tokens){
+        ERROR("Right expression is empty.");
+    }
+
+    current = current->next;
+
+    root->right = parse_expression(&current);
 
     if (current != tokens) {
         ERROR("Unexpected token after expression.");
