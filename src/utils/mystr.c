@@ -294,8 +294,19 @@ double string_to_double(char* str){
     if (str == NULL){
         ERROR("NULL string.");
     }
-    double result = 0.0;
+
+    double sign = 1.0;
     int i = 0;
+
+    if (str[i] == '-') {
+        sign = -1.0;
+        i++;
+    }
+    else if (str[i] == '+') {
+        i++;
+    }
+
+    double result = 0.0;
 
     while (str[i] >= '0' && str[i] <= '9') {
         result = result * 10 + (str[i] - '0');
@@ -313,5 +324,5 @@ double string_to_double(char* str){
         }
     }
 
-    return result;
+    return sign * result;
 }

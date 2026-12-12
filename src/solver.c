@@ -37,10 +37,9 @@ Node* simplify(Node* expr){
                 struct TokenCell* new_root = malloc(sizeof(*new_root));
                 if (new_root == NULL){
                     ERROR("malloc: Failed to create new element.");
-                }
-                
+                }  
                 double a = string_to_double(left->value->value);
-                double b = string_to_double(right->value->value);
+                double b = string_to_double(right->value->value);    
                 if (type == T_SUM){
                     res = a + b;
                 }
