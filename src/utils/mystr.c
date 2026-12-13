@@ -326,3 +326,12 @@ double string_to_double(char* str){
 
     return sign * result;
 }
+
+char* double_to_string(double value){
+    char* value_str = malloc(64 * sizeof(char));
+    if (value_str == NULL){
+        ERROR("NULL string.");
+    }
+    snprintf(value_str, 64, "%.15g", value);
+    return value_str;
+}

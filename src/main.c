@@ -25,7 +25,7 @@ int main(int argc, char* argv[]){
     show_list(l);
     Node* root = parse(l);
     print_ast(root);
-    simplify(root);
+    simplify_tree(root);
     printf("\n");
     print_ast(root);
     free_ast(root);

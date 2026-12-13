@@ -24,5 +24,6 @@ int str_cmp(const char* a, const char* b);
 int hasOneEqualSymbol(char* str);
 char* str_dup(const char* str);
 double string_to_double(char* value);
+char* double_to_string(double value);
 
 #endif
