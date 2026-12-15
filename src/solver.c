@@ -5,6 +5,17 @@
 #include "list.h"
 #include <stdlib.h>
 
+static void replace_with_parens(struct TokenCell* start, struct TokenCell* end,
+                                char* str, Token type){
+    if (start->prev->type == T_LPAR && start->next->type == T_RPAR){
+        start = start->prev;
+    }
+    if (end->prev->type == T_LPAR && end->next->type == T_RPAR){
+        end = end->next;
+    }
+    replace(start, end, str, type);
+}
+
 int simplify_constants(Node* tree){
     if (tree == NULL){
         return 0;
@@ -38,11 +49,27 @@ int simplify_constants(Node* tree){
                 new_char = cons_c(new_char, '-');
                 struct TokenCell* start = tree->value;
                 struct TokenCell* end = left->value;
-                if (start->prev->type == T_LPAR && end->next->type == T_RPAR) {
+                if (start->prev->type == T_LPAR && end->next->type == T_RPAR){
                     start = start->prev;
                     end = end->next;
                 }
                 replace(start, end, new_char, T_NUMBER);
+                return 1;
+            }
+
+            if (l_type == T_SUB && left->right == NULL && right == NULL
+                && left->left->left == NULL){
+                struct TokenCell* start = tree->value;
+                struct TokenCell* end = left->left->value;
+                if (end->next->type == T_RPAR){
+                    end = end->next;
+                }
+                if (start->prev->type == T_LPAR && end->next->type == T_RPAR){
+                    start = start->prev;
+                    end = end->next;
+                }
+                replace(start, end, str_dup(left->left->value->value),
+                        left->left->value->type);
                 return 1;
             }
         }
@@ -76,16 +103,50 @@ int simplify_constants(Node* tree){
                     ERROR("double_to_string failed.");
                 }
 
-                struct TokenCell* start = left->value;
-                struct TokenCell* end = right->value;
-                if (start->prev->type == T_LPAR && start->next->type == T_RPAR) {
-                    start = start->prev;
-                }
-                if (end->prev->type == T_LPAR && end->next->type == T_RPAR) {
-                    end = end->next;
-                }
-                replace(start, end, new_char, T_NUMBER);
+                replace_with_parens(left->value, right->value, new_char, T_NUMBER);
                 return 1;
+            }
+
+            if (right != NULL && left->left == NULL && right->left == NULL){
+                int l_zero = (l_type == T_NUMBER && string_to_double(left->value->value) == 0.0);
+                int r_zero = (r_type == T_NUMBER && string_to_double(right->value->value) == 0.0);
+                int l_one  = (l_type == T_NUMBER && string_to_double(left->value->value) == 1.0);
+                int r_one  = (r_type == T_NUMBER && string_to_double(right->value->value) == 1.0);
+
+                // x + 0 → x, x - 0 → x
+                if ((type == T_SUM || type == T_SUB) && r_zero){
+                    replace_with_parens(left->value, right->value,str_dup(left->value->value), left->value->type);
+                    return 1;
+                }
+
+                if (type == T_SUM && l_zero){
+                    replace_with_parens(left->value, right->value, str_dup(right->value->value), right->value->type);
+                    return 1;
+                }
+
+                // x * 0 → 0, 0 * x → 0
+                if (type == T_MULT && (l_zero || r_zero)){
+                    replace_with_parens(left->value, right->value, str_dup("0"), T_NUMBER);
+                    return 1;
+                }
+
+                // x * 1 → x, x / 1 → x
+                if ((type == T_MULT || type == T_DIV) && r_one){
+                    replace_with_parens(left->value, right->value, str_dup(left->value->value), left->value->type);
+                    return 1;
+                }
+
+                // 1 * x → x
+                if (type == T_MULT && l_one){
+                    replace_with_parens(left->value, right->value, str_dup(right->value->value), right->value->type);
+                    return 1;
+                }
+
+                // 0 / x → 0
+                if (type == T_DIV && l_zero){
+                    replace_with_parens(left->value, right->value, str_dup("0"), T_NUMBER);
+                    return 1;
+                }
             }
         }
 
