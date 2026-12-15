@@ -5,18 +5,19 @@
 #include "list.h"
 #include <stdlib.h>
 
-static void replace_with_parens(struct TokenCell* start, struct TokenCell* end,
-                                char* str, Token type){
-    if (start->prev->type == T_LPAR && start->next->type == T_RPAR){
-        start = start->prev;
+static int simplify_constants(Node* tree);
+static void replace_with_parens(struct TokenCell* start, struct TokenCell* end, char* str, Token type);
+
+Node* start_simplify_constants(Node* tree, List l){
+    while (simplify_constants(tree)){
+        free_ast(tree);
+        tree = parse(l);
     }
-    if (end->prev->type == T_LPAR && end->next->type == T_RPAR){
-        end = end->next;
-    }
-    replace(start, end, str, type);
+
+    return tree;
 }
 
-int simplify_constants(Node* tree){
+static int simplify_constants(Node* tree){
     if (tree == NULL){
         return 0;
     }
@@ -165,11 +166,12 @@ int simplify_constants(Node* tree){
     return 0;
 }
 
-Node* start_simplify_constants(Node* tree, List l){
-    while (simplify_constants(tree)){
-        free_ast(tree);
-        tree = parse(l);
+static void replace_with_parens(struct TokenCell* start, struct TokenCell* end, char* str, Token type){
+    if (start->prev->type == T_LPAR && start->next->type == T_RPAR){
+        start = start->prev;
     }
-
-    return tree;
+    if (end->prev->type == T_LPAR && end->next->type == T_RPAR){
+        end = end->next;
+    }
+    replace(start, end, str, type);
 }

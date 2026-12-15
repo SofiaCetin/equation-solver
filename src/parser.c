@@ -6,31 +6,13 @@
 #include "math_lib.h"
 #include <stdlib.h>
 
-
-int valid_brackets(List l){
-    if (l == NULL){
-        ERROR("List null");
-    }
-
-    Stack* stack = NULL;
-
-    struct TokenCell* current = l->next;
-    while (current != l){
-        if (current->type == T_LPAR){
-            stack = push(stack, current);
-        }
-
-        if (current->type == T_RPAR){
-            struct TokenCell* stack_pop = pop(&stack);
-            if (stack_pop == NULL){
-                ERROR("Unopened bracket.");
-            }
-
-        }
-        current = current->next;
-    }
-    return isStackEmpty(stack);
-}
+static int valid_brackets(List l);
+static struct TokenCell* parse_alpha(struct TokenCell* element);
+static struct TokenCell* implicit_mult_alpha(struct TokenCell* element);
+static Node* parse_expression(struct TokenCell** current);
+static Node* parse_term(struct TokenCell** current);
+static Node* parse_factor(struct TokenCell** current);
+static const MathFunction* ends_with_any(const char* str, const MathFunction* l);
 
 void classify_tokens(List l){
     if (l == NULL || isListEmpty(l)){
@@ -127,7 +109,67 @@ void classify_tokens(List l){
     }
 }
 
-struct TokenCell* parse_alpha(struct TokenCell* element){
+Node* parse(List tokens){
+    if (tokens == NULL){
+        ERROR("NULL list.");
+    }
+
+    if (isListEmpty(tokens)){
+        ERROR("Empty list.");
+    }
+    struct TokenCell* current = tokens->next;
+
+    Node* root = create_node(NULL);
+    root->left = parse_expression(&current);
+    
+    if (current->type != T_EQUAL){
+        ERROR("Expression is not an equation.");
+    }
+
+    struct TokenCell* equal = current;
+    root->value = equal;
+
+    if (current->next == tokens){
+        ERROR("Right expression is empty.");
+    }
+
+    current = current->next;
+
+    root->right = parse_expression(&current);
+
+    if (current != tokens) {
+        ERROR("Unexpected token after expression.");
+    }
+
+    return root;
+}
+
+static int valid_brackets(List l){
+    if (l == NULL){
+        ERROR("List null");
+    }
+
+    Stack* stack = NULL;
+
+    struct TokenCell* current = l->next;
+    while (current != l){
+        if (current->type == T_LPAR){
+            stack = push(stack, current);
+        }
+
+        if (current->type == T_RPAR){
+            struct TokenCell* stack_pop = pop(&stack);
+            if (stack_pop == NULL){
+                ERROR("Unopened bracket.");
+            }
+
+        }
+        current = current->next;
+    }
+    return isStackEmpty(stack);
+}
+
+static struct TokenCell* parse_alpha(struct TokenCell* element){
     const MathFunction* func = ends_with_any(element->value, FUNCTIONS);
     if (func != NULL && str_len(element->value) == str_len(func->name) && element->next->type == T_LPAR){
         // If the alpha is only made of the function name
@@ -153,7 +195,7 @@ struct TokenCell* parse_alpha(struct TokenCell* element){
     }
 }
 
-const MathFunction* ends_with_any(const char* str, const MathFunction* l){
+static const MathFunction* ends_with_any(const char* str, const MathFunction* l){
     if (str == NULL || l == NULL){
         return NULL;
     }
@@ -172,7 +214,7 @@ const MathFunction* ends_with_any(const char* str, const MathFunction* l){
     return NULL;
 }
 
-struct TokenCell* implicit_mult_alpha(struct TokenCell* element){
+static struct TokenCell* implicit_mult_alpha(struct TokenCell* element){
     // abc -> a*b*c
     if (element == NULL || element->value == NULL){
         return NULL;
@@ -198,7 +240,7 @@ struct TokenCell* implicit_mult_alpha(struct TokenCell* element){
     return current;
 }
 
-Node* parse_expression(struct TokenCell** current){
+static Node* parse_expression(struct TokenCell** current){
     Node* left = parse_term(current);
 
     while ((*current)->type == T_SUM || (*current)->type == T_SUB){
@@ -217,7 +259,7 @@ Node* parse_expression(struct TokenCell** current){
     return left;
 }
 
-Node* parse_term(struct TokenCell** current) {
+static Node* parse_term(struct TokenCell** current){
     Node* left = parse_factor(current);
 
     while ((*current)->type == T_MULT || (*current)->type == T_DIV){
@@ -237,7 +279,7 @@ Node* parse_term(struct TokenCell** current) {
     return left;
 }
 
-Node* parse_factor(struct TokenCell** current) {
+static Node* parse_factor(struct TokenCell** current){
     if ((*current)->type == T_FUNCTION) {
         struct TokenCell* func = *current;
         *current = (*current)->next;
@@ -289,39 +331,4 @@ Node* parse_factor(struct TokenCell** current) {
     }
 
     ERROR("Expected a number.");
-}
-
-Node* parse(List tokens) {
-    if (tokens == NULL){
-        ERROR("NULL list.");
-    }
-
-    if (isListEmpty(tokens)){
-        ERROR("Empty list.");
-    }
-    struct TokenCell* current = tokens->next;
-
-    Node* root = create_node(NULL);
-    root->left = parse_expression(&current);
-    
-    if (current->type != T_EQUAL){
-        ERROR("Expression is not an equation.");
-    }
-
-    struct TokenCell* equal = current;
-    root->value = equal;
-
-    if (current->next == tokens){
-        ERROR("Right expression is empty.");
-    }
-
-    current = current->next;
-
-    root->right = parse_expression(&current);
-
-    if (current != tokens) {
-        ERROR("Unexpected token after expression.");
-    }
-
-    return root;
 }
