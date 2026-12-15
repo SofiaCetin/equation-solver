@@ -25,10 +25,10 @@ int main(int argc, char* argv[]){
     show_list(l);
     Node* root = parse(l);
     print_ast(root);
-    simplify_tree(root);
+    Node* new = start_simplify_constants(root, l);
     printf("\n");
-    print_ast(root);
-    free_ast(root);
+    print_ast(new);
+    free_ast(new);
     delete_list(&l);
 
 
