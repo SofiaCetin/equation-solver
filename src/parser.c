@@ -65,6 +65,9 @@ void classify_tokens(List l){
 
             case T_ALPHA: {
                 current = parse_alpha(current);
+                if (current->next->type == T_LPAR){
+                    new_element_at(current, char_to_str('*'), T_OPERAND);
+                }
                 break;
             }
 
@@ -300,7 +303,7 @@ Node* parse(List tokens) {
 
     Node* root = create_node(NULL);
     root->left = parse_expression(&current);
-
+    
     if (current->type != T_EQUAL){
         ERROR("Expression is not an equation.");
     }
