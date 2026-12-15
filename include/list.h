@@ -49,5 +49,6 @@ void show_list(List l);
 void delete_list(List* l);
 void delete_element(struct TokenCell* element);
 void new_element_at(struct TokenCell* element, char* str, Token type);
+void replace(struct TokenCell* start, struct TokenCell* end, char* str, Token type);
 
 #endif

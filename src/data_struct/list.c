@@ -89,9 +89,10 @@ void delete_element(struct TokenCell* element){
 }
 
 void delete_list(List* l){
-    if (l == NULL){
+    if (l == NULL || *l == NULL){
         return;
     }
+
     struct TokenCell* current = (*l)->next;
     while (current != *l){
         struct TokenCell* next = current->next;
@@ -101,4 +102,20 @@ void delete_list(List* l){
     }
     free(*l);
     *l = NULL;
+}
+
+void replace(struct TokenCell* start, struct TokenCell* end, char* str, Token type){
+    if (start == NULL || end == NULL){
+        return;
+    }
+
+    struct TokenCell* current = start;
+    while (current != end){
+        struct TokenCell* next = current->next;
+        delete_element(current);
+        current = next;
+    }
+    struct TokenCell* cursor = current->prev;
+    delete_element(current);
+    new_element_at(cursor, str, type);
 }
