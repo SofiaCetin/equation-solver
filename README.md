@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This program written in C aims at solving equations of different types(quadratic, polynomial/linear, etc...). It is presented as a symbolic engine that parses and determine the best way to solve the equation based on its type. Here are the steps of the algorithm explained as briefly as possible:
+This program written in C aims at solving linear and quadratic equations(Future solvers for other equation types may be added). It is presented as a symbolic engine that parses and determine the best way to solve the equation based on its type. Here are the steps of the algorithm explained as briefly as possible:
 
 ### Dependencies
 
@@ -33,13 +33,23 @@ We also check if all of the characters/symbols of the string are existing in the
 We're now able to check if the equation has a correct mathematical syntax. This is another step where the equation could possibly be rejected.
 Then, if the equation has a valid syntax, we build the syntax tree associated with the expression.
 
-**Solver** ->
+**Solver** -> The solver role is to determine which algorithm to use to solve the equation(linear, quadratic, etc...), since each equation type has different ways of being solved. It is also simplifying the expression as much as possible to lighten the final solving step.
 
 ### Parsing model
 
 The method of parsing used in this program is called *Recursive Descent Parsing*. We use three functions representing different levels of priority: parse_expression(for the beginning and parentheses), parse_term(for * and /) and parse_factor(for functions, numbers, or any other atomic element). We communicate through these functions with the help of cursors pointing towards the element we're analysing, and with recursive calls between the three functions. Thus, we are able to build a syntax tree respecting the priority in mathematics operations, and the notion of associativity.
 
-### Solving
+### Solving models
+
+Linear:
+
+Quadratic:
 
 
 ### Limits and what to improve
+
+- For now, this program can only solve linear and quadratic equations.
+
+- Functions are not fully operational: Since I was on a time limit for this school project, functions are for now only recognised in the parser. Equations containing recognised functions such as sin, cos and so will block at the parsing or pre simplification step. Functions compatibily will be added later. Plus, some need special solving techniques, especially trigonomial equations.
+
+- A test file needs to be added to be able to test the program on various types of equations.
