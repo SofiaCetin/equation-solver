@@ -27,7 +27,7 @@ The architecture is structured by 3 different parts, each playing an important p
 
 **Lexer** -> All functions related to pre-tokenization steps, such as creating a list based on the string, containing the most elementary mathematical tokens, such as T_NUMBER, T_ALPHA and T_OPERATOR.
 
-We also check if all of the characters/symbols of the string are existing in the mathematical language. For instance, the equation "2x+$=5" would be rejected, because "$" is an undefined character in mathematics.
+We also check if all of the characters/symbols of the string are existing in the mathematical language. For instance, the equation $2x+;=5$ would be rejected, because ";" is an undefined character in mathematics.
 
 **Parser** -> At first, more in-depth tokenization of the list. We provide more precise tokens such as T_FUNCTION, T_CONSTANT, T_VARIABLE. The distinction of alpha chars describing functions(based on the FUNCTION table), constants(based on the CONSTANTS table) and variables is made. 
 We're now able to check if the equation has a correct mathematical syntax. This is another step where the equation could possibly be rejected.
@@ -42,6 +42,37 @@ The method of parsing used in this program is called *Recursive Descent Parsing*
 ### Solving models
 
 Linear:
+
+The idea behind a linear equation is that, at its most atomic form, we never have $ax * bx$. We never multiply two terms containing x together. In mathematics, a general formula including every possible linear equation is defined as:
+
+$$
+ax + b = cx + d
+$$
+
+with 
+$$
+a, b, c, d\in\mathbb{R}\wedge a \neq c
+$$
+
+We can use recursivity to check and solve for every term we have in our equation. Then, we substract the left side and the right side, and we end up with an equation of this form:
+
+$$
+Ax + B = 0
+$$
+
+with
+
+$$
+A = a - c, B = b - d
+$$
+
+And then suddenly, it becomes very easy to solve.
+
+$$
+x = \frac{-B}{A}
+$$
+
+Finally, we are able to solve any type of linear equation with the help of these general formulae.
 
 Quadratic:
 
