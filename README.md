@@ -45,32 +45,32 @@ Linear:
 
 The idea behind a linear equation is that, at its most atomic form, we never have $ax * bx$. We never multiply two terms containing x together. In mathematics, a general formula including every possible linear equation is defined as:
 
-$$
+```math
 ax + b = cx + d
-$$
+```
 
 with 
-$$
+```math
 a, b, c, d\in\mathbb{R}\wedge a \neq c
-$$
+```
 
 We can use recursivity to check and solve for every term we have in our equation. Then, we substract the left side and the right side, and we end up with an equation of this form:
 
-$$
+```math
 Ax + B = 0
-$$
+```
 
 with
 
-$$
+```math
 A = a - c, B = b - d
-$$
+```
 
 And then suddenly, it becomes very easy to solve.
 
-$$
+```math
 x = \frac{-B}{A}
-$$
+```
 
 Finally, we are able to solve any type of linear equation with the help of these general formulae.
 
