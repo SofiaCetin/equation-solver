@@ -4,14 +4,26 @@
 #include "solver.h"
 #include <stdlib.h>
 
+int mode = 0;
+
 int main(int argc, char* argv[]){
 
-    if (argc <= 1 || argc > 2){
-        printf("usage: ./equation-solver EQUATION");
+    if (argc != 3){
+        printf("usage: ./equation-solver MODE(EQU/EXPR) EQUATION/EXPRESSION");
         return 1;
     }
 
-    char* input = strip(argv[1]);
+    if (str_cmp(argv[1], "EQU")){
+        mode = 0;
+    }
+    else if(str_cmp(argv[1], "EXPR")){
+        mode = 1;
+    }
+    else{
+        printf("usage: ./equation-solver MODE(EQU/EXPR) EQUATION/EXPRESSION");
+        return 1;
+    }
+    char* input = strip(argv[2]);
     printf("FIRST STEP: Lexing\n");
     List l = pre_tokenization(input);
     free(input);
@@ -30,12 +42,12 @@ int main(int argc, char* argv[]){
     printf("DONE: Classified tokens and early syntax check.\n");
     show_list(l);
     printf("FOURTH STEP: Parsing\n");
-    Node* root = parse(l);
+    Node* root = parse(l, mode);
     printf("DONE: Parsing\n");
     print_ast(root);
     printf("\n");
     printf("FIFTH STEP: Simplification\n");
-    Node* new = start_simplify_constants(root, l);
+    Node* new = start_simplify_constants(root, l, mode);
     printf("DONE: Simplification\n");
     print_ast(new);
     printf("\n");

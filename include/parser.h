@@ -4,7 +4,7 @@
 #include "lexer.h"
 #include "tree.h"
 
-Node* parse(List tokens);
+Node* parse(List tokens, int mode);
 void classify_tokens(List l);
 
 #endif

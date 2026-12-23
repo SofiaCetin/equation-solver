@@ -109,7 +109,7 @@ void classify_tokens(List l){
     }
 }
 
-Node* parse(List tokens){
+Node* parse(List tokens, int mode){
     if (tokens == NULL){
         ERROR("NULL list.");
     }
@@ -119,9 +119,19 @@ Node* parse(List tokens){
     }
     struct TokenCell* current = tokens->next;
 
+    if (mode == 1){
+        // Expression mode
+        Node* root = parse_expression(&current);
+        if (current != tokens) {
+            ERROR("Unexpected token after expression.");
+        }
+        return root;
+    }
+
+    // Equation mode
     Node* root = create_node(NULL);
     root->left = parse_expression(&current);
-    
+
     if (current->type != T_EQUAL){
         ERROR("Expression is not an equation.");
     }

@@ -8,10 +8,10 @@
 static int simplify_constants(Node* tree);
 static void replace_with_parens(struct TokenCell* start, struct TokenCell* end, char* str, Token type);
 
-Node* start_simplify_constants(Node* tree, List l){
+Node* start_simplify_constants(Node* tree, List l, int mode){
     while (simplify_constants(tree)){
         free_ast(tree);
-        tree = parse(l);
+        tree = parse(l, mode);
     }
 
     return tree;
