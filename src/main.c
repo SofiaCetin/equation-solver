@@ -2,6 +2,7 @@
 #include "parser.h"
 #include "mystr.h"
 #include "solver.h"
+#include "linear.h"
 #include <stdlib.h>
 
 int mode = 0;
@@ -51,6 +52,11 @@ int main(int argc, char* argv[]){
     printf("DONE: Simplification\n");
     print_ast(new);
     printf("\n");
+    if (mode == 0) {
+        printf("SIXTH STEP: Solving\n");
+        solve_linear_equation(new);
+        printf("DONE: Solving\n");
+    }
     printf("LAST STEP: Free\n");
     free_ast(new);
     delete_list(&l);
