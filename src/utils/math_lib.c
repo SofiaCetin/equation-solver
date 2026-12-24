@@ -60,12 +60,12 @@ Real cfmaxl(const Real *args){
 }
 
 const MathFunction FUNCTIONS[FUNCTIONS_LIST_LENGTH] = {
-    {"sin", cfsinl, 1},
     {"arcsin", cfasinl, 1},
-    {"cos", cfcosl, 1},
+    {"sin", cfsinl, 1},
     {"arccos", cfacosl, 1},
-    {"tan", cftanl, 1},
+    {"cos", cfcosl, 1},
     {"arctan", cfatanl, 1},
+    {"tan", cftanl, 1},
     {"sqrt", cfsqrtl, 1},
     {"log", cflogl, 1},
     {"exp", cfexpl, 1},
