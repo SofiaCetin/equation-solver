@@ -306,6 +306,7 @@ double string_to_double(char* str){
         i++;
     }
 
+    int start = i;
     double result = 0.0;
 
     while (str[i] >= '0' && str[i] <= '9') {
@@ -324,6 +325,9 @@ double string_to_double(char* str){
         }
     }
 
+    if (i == start || str[i] != '\0'){
+        ERROR("Invalid number.");
+    }
     return sign * result;
 }
 
