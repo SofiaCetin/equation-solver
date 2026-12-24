@@ -3,6 +3,7 @@
 #include "mystr.h"
 #include "parser.h"
 #include "list.h"
+#include "math_lib.h"
 #include <stdlib.h>
 
 static int simplify_constants(Node* tree);
@@ -174,4 +175,55 @@ static void replace_with_parens(struct TokenCell* start, struct TokenCell* end, 
         end = end->next;
     }
     replace(start, end, str, type);
+}
+
+// Useful for function drawing(made for my other project, OpenGraphL)
+double evaluate(Node* tree, double x, int* skip) {
+    if (tree == NULL)
+        ERROR("NULL node.");
+
+    Token type = tree->value->type;
+
+    switch (type) {
+        
+        case T_NUMBER:
+            return string_to_double(tree->value->value);
+
+        case T_ALPHA:
+            return x;
+
+        case T_SUM:
+            return evaluate(tree->left, x, skip) + evaluate(tree->right, x, skip);
+
+        case T_SUB:
+            if (tree->right == NULL)
+                return -evaluate(tree->left, x, skip);
+            return evaluate(tree->left, x, skip) - evaluate(tree->right, x, skip);
+
+        case T_MULT:
+            return evaluate(tree->left, x, skip) * evaluate(tree->right, x, skip);
+
+        case T_DIV:{
+            double d = evaluate(tree->right, x, skip);
+            if (d == 0.0){
+                *skip = 1;
+                return 0;
+            }
+            return evaluate(tree->left, x, skip) / d;
+        }
+
+        case T_FUNCTION:{
+            const char* name = tree->value->value;
+            for (int i = 0; i < FUNCTIONS_LIST_LENGTH; i++) {
+                if (str_cmp(name, FUNCTIONS[i].name)) {
+                    Real args[1] = { evaluate(tree->left, x, skip) };
+                    return (double)FUNCTIONS[i].function(args);
+                }
+            }
+            ERROR("Unexpected function.");
+        }
+
+        default:
+            ERROR("Unexpected token.");
+    }
 }
