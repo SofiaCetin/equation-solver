@@ -152,6 +152,28 @@ static int simplify_constants(Node* tree){
             }
         }
 
+        case T_FUNCTION: {
+            if (left != NULL && l_type == T_NUMBER && left->left == NULL) {
+                const char* name = tree->value->value;
+                for (int i = 0; i < FUNCTIONS_LIST_LENGTH; i++) {
+                    if (FUNCTIONS[i].argc == 1 && str_cmp(name, FUNCTIONS[i].name)) {
+                        Real args[1] = { string_to_double(left->value->value) };
+                        double res = FUNCTIONS[i].function(args);
+                        char* new_char = double_to_string(res);
+                        struct TokenCell* start = tree->value;
+                        struct TokenCell* end = left->value->next;
+                        if (start->prev->type == T_LPAR && end->next->type == T_RPAR) {
+                            start = start->prev;
+                            end = end->next;
+                        }
+                        replace(start, end, new_char, T_NUMBER);
+                        return 1;
+                    }
+                }
+            }
+            break;
+        }
+
         default:
             break;
     }
