@@ -46,24 +46,13 @@ Linear:
 The idea behind a linear equation is that, at its most atomic form, we never have $ax * bx$. We never multiply two terms containing x together. In mathematics, a general formula including every possible linear equation is defined as:
 
 ```math
-ax + b = cx + d
+ax + b = cx + d \quad with \quad a, b, c, d\in\mathbb{R}\wedge a \neq c
 ```
 
-with 
-```math
-a, b, c, d\in\mathbb{R}\wedge a \neq c
-```
-
-We can use recursivity to check and solve for every term we have in our equation. Then, we substract the left side and the right side, and we end up with an equation of this form:
+We can use recursivity to check and solve for every term we have in our equation, left and right. Then, we substract the left side and the right side, and we end up with an equation of this form:
 
 ```math
-Ax + B = 0
-```
-
-with
-
-```math
-A = a - c, B = b - d
+Ax + B = 0 \quad with \quad A = a - c, B = b - d
 ```
 
 And then suddenly, it becomes very easy to solve.
@@ -76,11 +65,32 @@ Finally, we are able to solve any type of linear equation with the help of these
 
 Quadratic:
 
+The quadratic algorithm is not much different from the linear one, except that we can accept x * x. Any quadratic equation can be expressed as:
 
-### Limits and what to improve
+```math
+a_1x^2 + b_1x + c_1 = a_2x^2 + b_2x + c_2
+```
 
-- For now, this program can only solve linear and quadratic equations.
+We recursively extract (a, b, c) from both the left and the right side. If any of the two result is at an higher degree than 2, the equation is not quadratic and rejected. If the equation is rather quadratic, we substract the left side from the right side.
 
-- Functions are not fully operational: Since I was on a time limit for this school project, functions are for now only recognised in the parser. Equations containing recognised functions such as sin, cos and so will block at the parsing or pre simplification step. Functions compatibily will be added later. Plus, some need special solving techniques, especially trigonomial equations.
+```math
+Ax^2 + Bx + C = 0 \quad with \quad A = a_1 - a_2, B = b_1 - b_2, C = c_1 - c_2
+```
 
-- A test file needs to be added to be able to test the program on various types of equations.
+We can now calculate the discriminant.
+
+```math
+\Delta = B^2 - 4AC
+```
+
+- If Δ > 0: two solutions, $$x = {(-B ± \sqrt\Delta)} / {(2A)}$$
+- If Δ = 0: one solution, $$x = -B / (2A)$$
+- If Δ < 0: no real solution
+
+### Possible improvements
+
+I may update and improve this solver(once I got time and motivation)
+
+- More solver variation(for instance, solver for trigonomial equations when x or an expression containing x is a parameter of sin, cos or tan)
+
+- Two parameters functions compatibility(need to update the parser to read ',' in two parameters functions such as min and max)
