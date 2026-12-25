@@ -187,7 +187,7 @@ Your function may now be recognized by the program.
 
 I may update and improve this solver(once I get both time and motivation together). As you can see, not everything is implemented yet because it takes a lot of time to build an engine that can recognize every mathematical symbols and solve any equation, especially in C, and I'm still learning about parsers structures because this notion is brand new for me. Note that this means the program is not yet a total guarantee on the result you may be getting with the equation you type even though your equation is correctly written and supposedly solvable by the program. The issues tab is here and even though I may be busy with uni, I can still find some free time to figure it out.
 
-Anyways, here are the planned improvements:
+**Anyways, here are the planned improvements:**
 
 - More solving variations(for instance, solver for trigonomial equations when x or an expression containing x is a parameter of sin, cos or tan)
 
