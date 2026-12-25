@@ -12,11 +12,6 @@ typedef struct MathFunction{
     int argc;
 }MathFunction;
 
-typedef struct MathConstant{
-    const char* symbol;
-    Real value;
-}MathConstant;
-
 Real cfsinl(const Real *args);
 Real cfcosl(const Real *args);
 Real cftanl(const Real *args);
@@ -29,6 +24,5 @@ Real cfminl(const Real *args);
 Real cfmaxl(const Real *args);
 
 extern const MathFunction FUNCTIONS[];
-extern const MathConstant CONSTANTS[];
 
 #endif
