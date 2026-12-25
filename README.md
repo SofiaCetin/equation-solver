@@ -17,46 +17,46 @@ usages:
 Note: except for elementary operators(+, -, *, /), most mathematical symbols are not supported. You may check the part "Functions table" for every function compatible with the program.
 (i.e: $$\sqrt a$$ becomes *sqrt(a)*).
 
-### Dependencies
+## Dependencies
 
 Before starting anything related to the engine, we need to figure out elementary functions, and moreover structures that will be used in our program. You can find right below more description about the modules.
 
-#### Data structures:
+### Data structures:
 
-**list.h**: Provides doubly linked lists with dummies, which will greatly simplify dynamic operations on the token list.
+[**list.h**]() - Provides doubly linked lists with dummies, which will greatly simplify dynamic operations on the token list.
 
-**stack.h**: Provides structures related to stacks, useful for the parentheses matching algorithm.
+[**stack.h**]() - Provides structures related to stacks, useful for the parentheses matching algorithm.
 
-Utils:
+### Utils:
 
-**math_lib.h**: Provides or convert mathematical functions(basic or defined by the user) to make them compatible with the program.
+[**math_lib.h**]() - Provides or convert mathematical functions(basic or defined by the user) to make them compatible with the program.
 
-**mystr.h**: Shares all functions related to char and strings. Needed for the most basic form where our equation will start -> as a string input.
+[**mystr.h**]() - Shares all functions related to char and strings. Needed for the most basic form where our equation will start -> as a string input.
 
 
-### Main architecture
+## Main Architecture
 
 The architecture is structured by 3 different parts, each playing an important part in recognizing and solving an equation.
 
-**Lexer** -> All functions related to pre-tokenization steps, such as creating a list based on the string, containing the most elementary mathematical tokens, such as T_NUMBER, T_ALPHA and T_OPERATOR.
+[**lexer.c**]() - All functions related to pre-tokenization steps, such as creating a list based on the string, containing the most elementary mathematical tokens, such as T_NUMBER, T_ALPHA and T_OPERATOR.
 
 We also check if all of the characters/symbols of the string are existing in the mathematical language. For instance, the equation $2x+;=5$ would be rejected, because ";" is an undefined character in mathematics.
 
-**Parser** -> At first, more in-depth tokenization of the list. We provide more precise tokens such as T_FUNCTION, T_CONSTANT, T_VARIABLE. The distinction of alpha chars describing functions(based on the FUNCTION table), constants(based on the CONSTANTS table) and variables is made. 
+[**parser.c**]() - At first, more in-depth tokenization of the list. We provide more precise tokens such as T_FUNCTION, T_CONSTANT, T_VARIABLE. The distinction of alpha chars describing functions(based on the FUNCTION table), constants(based on the CONSTANTS table) and variables is made. 
 We're now able to check if the equation has a correct mathematical syntax. This is another step where the equation could possibly be rejected.
 Then, if the equation has a valid syntax, we build the syntax tree associated with the expression.
 
-**Solver** -> The solver role is to determine which algorithm to use to solve the equation(linear, quadratic, etc...), since each equation type has different ways of being solved. It is also simplifying the expression as much as possible to lighten the final solving step.
+[**solver.c**]() - The solver role is to determine which algorithm to use to solve the equation(linear, quadratic, etc...), since each equation type has different ways of being solved. It is also simplifying the expression as much as possible to lighten the final solving step.
 
-**Equations folder** -> This folder inside of the source one contains every algorithm for each type of equation used to solve them. Most of the time, they are recursive algorithms based on general mathematics formulas. You can get more details below in the "Solving model" part.
+[**equations**]() - This folder inside of the source one contains every algorithm for each type of equation used to solve them. Most of the time, they are recursive algorithms based on general mathematics formulas. You can get more details below in the "Solving model" part.
 
-### Parsing model
+## Parsing Model
 
 The method of parsing used in this program is called *Recursive Descent Parsing*. We use three functions representing different levels of priority: parse_expression(for the beginning and parentheses), parse_term(for * and /) and parse_factor(for functions, numbers, or any other atomic element). We communicate through these functions with the help of cursors pointing towards the element we're analysing, and with recursive calls between the three functions. Thus, we are able to build a syntax tree respecting the priority in mathematics operations, and the notion of associativity.
 
-### Solving models
+## Solving Models
 
-#### Linear:
+### Linear
 
 The idea behind a linear equation is that, at its most atomic form, we never have $ax * bx$. We never multiply two terms containing x together. In mathematics, a general formula including every possible linear equation is defined as:
 
@@ -78,9 +78,9 @@ x = \frac{-B}{A}
 
 Finally, we are able to solve any type of linear equation with the help of these general formulae.
 
-#### Quadratic:
+### Quadratic
 
-The quadratic algorithm is not much different from the linear one, except that we can accept x * x. Any quadratic equation can be expressed as:
+The quadratic algorithm is not much different from the linear one, except that we can accept $$x * x$$. Any quadratic equation can be expressed as:
 
 ```math
 a_1x^2 + b_1x + c_1 = a_2x^2 + b_2x + c_2
@@ -102,7 +102,7 @@ We can now calculate the discriminant.
 - If Δ = 0: one solution, $$x = -B / (2A)$$
 - If Δ < 0: no real solution
 
-### Functions table
+## Functions Table
 
 You can find all recognised functions here:
 
@@ -118,9 +118,19 @@ You can find all recognised functions here:
 - abs
 - PI
 
-You can add your own functions, only if they require one argument of type double. Functions table and their prototype are located in the [math_lib.c](https://github.com/SofiaCetin/equation-solver/blob/main/src/utils/math_lib.c) file. You can also find the *MathFunction* struct to check how to implement them in the code.
+You can add your own functions, only if they require one argument of type double. Functions table and their prototype are located in the [math_lib.c](https://github.com/SofiaCetin/equation-solver/blob/main/src/utils/math_lib.c) file. Here are the steps on how you should implement them:
+
+1 - Lengthen the functions table and add your prototype in math_lib.h
+
+```C
+#ifndef MATH_LIB_H
+#define MATH_LIB_H
+
+#define FUNCTIONS_LIST_LENGTH 13 // <--- Here, add one to avoid 
+
+```
   
-### Possible improvements
+## Possible improvements
 
 I may update and improve this solver(once I get both time and motivation together)
 
@@ -130,4 +140,4 @@ I may update and improve this solver(once I get both time and motivation togethe
 
 - Systems solving with matrices and Gauss' Algorithm
 
-### Sources and special thanks
+## Sources and Special Thanks
