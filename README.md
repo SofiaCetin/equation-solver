@@ -21,7 +21,7 @@ Note: except for elementary operators(+, -, *, /), most mathematical symbols are
 
 Before starting anything related to the engine, we need to figure out elementary functions, and moreover structures that will be used in our program. You can find right below more description about the modules.
 
-Data structures:
+#### Data structures:
 
 **list.h**: Provides doubly linked lists with dummies, which will greatly simplify dynamic operations on the token list.
 
@@ -56,7 +56,7 @@ The method of parsing used in this program is called *Recursive Descent Parsing*
 
 ### Solving models
 
-####Linear:
+#### Linear:
 
 The idea behind a linear equation is that, at its most atomic form, we never have $ax * bx$. We never multiply two terms containing x together. In mathematics, a general formula including every possible linear equation is defined as:
 
@@ -78,7 +78,7 @@ x = \frac{-B}{A}
 
 Finally, we are able to solve any type of linear equation with the help of these general formulae.
 
-####Quadratic:
+#### Quadratic:
 
 The quadratic algorithm is not much different from the linear one, except that we can accept x * x. Any quadratic equation can be expressed as:
 
