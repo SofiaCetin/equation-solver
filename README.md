@@ -2,7 +2,20 @@
 
 ## Introduction
 
-This program written in C aims at solving linear and quadratic equations(Future solvers for other equation types may be added). It is presented as a symbolic engine that parses and determine the best way to solve the equation based on its type. Here are the steps of the algorithm explained as briefly as possible:
+This program written in C aims at solving different kinds of equation(for now, linear and quadratic equations). It is presented as a symbolic engine that parses and determine the best way to solve the equation based on its type.
+
+The project is centered around equations, but it also provides expressions calculation and evaluations of x in a specified range and step.
+
+```bash
+usages:
+
+- Expression calculator: ./equation-solver EXPR <"your_expression">
+- Equation solving: ./equation-solver EQU <"your_equation">
+- Expression evaluator: ./equation-solver EVAL <"your_expression_with_a_variable"> <range_start> <range_end> <step>
+```
+
+Note: except for elementary operators(+, -, *, /), most mathematical symbols are not supported. You may check the part "Functions table" for every function compatible with the program.
+(i.e: $$\sqrt a$$ becomes *sqrt(a)*).
 
 ### Dependencies
 
@@ -35,13 +48,15 @@ Then, if the equation has a valid syntax, we build the syntax tree associated wi
 
 **Solver** -> The solver role is to determine which algorithm to use to solve the equation(linear, quadratic, etc...), since each equation type has different ways of being solved. It is also simplifying the expression as much as possible to lighten the final solving step.
 
+**Equations folder** -> This folder inside of the source one contains every algorithm for each type of equation used to solve them. Most of the time, they are recursive algorithms based on general mathematics formulas. You can get more details below in the "Solving model" part.
+
 ### Parsing model
 
 The method of parsing used in this program is called *Recursive Descent Parsing*. We use three functions representing different levels of priority: parse_expression(for the beginning and parentheses), parse_term(for * and /) and parse_factor(for functions, numbers, or any other atomic element). We communicate through these functions with the help of cursors pointing towards the element we're analysing, and with recursive calls between the three functions. Thus, we are able to build a syntax tree respecting the priority in mathematics operations, and the notion of associativity.
 
 ### Solving models
 
-Linear:
+####Linear:
 
 The idea behind a linear equation is that, at its most atomic form, we never have $ax * bx$. We never multiply two terms containing x together. In mathematics, a general formula including every possible linear equation is defined as:
 
@@ -63,7 +78,7 @@ x = \frac{-B}{A}
 
 Finally, we are able to solve any type of linear equation with the help of these general formulae.
 
-Quadratic:
+####Quadratic:
 
 The quadratic algorithm is not much different from the linear one, except that we can accept x * x. Any quadratic equation can be expressed as:
 
@@ -87,10 +102,32 @@ We can now calculate the discriminant.
 - If Δ = 0: one solution, $$x = -B / (2A)$$
 - If Δ < 0: no real solution
 
+### Functions table
+
+You can find all recognised functions here:
+
+- sin
+- cos
+- tan
+- arcsin
+- arccos
+- arctan
+- sqrt
+- log
+- exp
+- abs
+- PI
+
+You can add your own functions, only if they require one argument of type double. Functions table and their prototype are located in the [math_lib.c](https://github.com/SofiaCetin/equation-solver/blob/main/src/utils/math_lib.c) file. You can also find the *MathFunction* struct to check how to implement them in the code.
+  
 ### Possible improvements
 
-I may update and improve this solver(once I got time and motivation)
+I may update and improve this solver(once I get both time and motivation together)
 
-- More solver variation(for instance, solver for trigonomial equations when x or an expression containing x is a parameter of sin, cos or tan)
+- More solving variations(for instance, solver for trigonomial equations when x or an expression containing x is a parameter of sin, cos or tan)
 
 - Two parameters functions compatibility(need to update the parser to read ',' in two parameters functions such as min and max)
+
+- Systems solving with matrices and Gauss' Algorithm
+
+### Sources and special thanks
