@@ -237,7 +237,7 @@ static struct TokenCell* implicit_mult_alpha(struct TokenCell* element){
 
     struct TokenCell* current = element;
     while (*to_edit != '\0'){
-        new_element_at(current, char_to_str('*'), T_OPERAND);
+        new_element_at(current, char_to_str('*'), T_MULT);
         current = current->next;
 
         new_element_at(current, char_to_str(*to_edit), T_ALPHA);
