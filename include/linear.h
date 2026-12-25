@@ -4,8 +4,7 @@
 #include "tree.h"
 
 typedef struct Linear{
-    double a;
-    double b;
+    double a, b;
 }Linear;
 
 int is_linear(Node* expr);

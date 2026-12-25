@@ -4,6 +4,8 @@
 #include "parser.h"
 #include "list.h"
 #include "math_lib.h"
+#include "linear.h"
+#include "quadratic.h"
 #include <stdlib.h>
 
 static int simplify_constants(Node* tree);
@@ -247,5 +249,24 @@ double evaluate(Node* tree, double x, int* skip) {
 
         default:
             ERROR("Unexpected token.");
+    }
+}
+
+void solve_equ(Node* expr){
+    if (expr == NULL){
+        ERROR("NULL tree.");
+    }
+
+    if (is_linear(expr)){
+        solve_linear_equation(expr);
+        return;
+    }
+    else if (is_quadratic(expr)){
+        solve_quadratic_equation(expr);
+        return;
+    }
+    else{
+        printf("This type of equation is not yet solvable by the program. Quiting...");
+        return;
     }
 }

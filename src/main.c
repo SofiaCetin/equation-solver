@@ -3,6 +3,7 @@
 #include "mystr.h"
 #include "solver.h"
 #include "linear.h"
+#include "quadratic.h"
 #include <stdlib.h>
 
 int mode;
@@ -66,7 +67,7 @@ int main(int argc, char* argv[]){
 
     if (mode == 0){
         printf("FINAL STEP: Solving\n");
-        solve_linear_equation(new);
+        solve_equ(new);
         printf("DONE: Solving\n");
     }
 

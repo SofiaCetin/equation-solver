@@ -15,7 +15,8 @@ SRC = src/main.c \
       src/data_struct/tree.c \
       src/utils/math_lib.c \
       src/utils/mystr.c \
-      src/equations/linear.c
+      src/equations/linear.c \
+      src/equations/quadratic.c
 
 OBJ = $(SRC:.c=.o)
 HEADERS = $(wildcard include/*.h)
