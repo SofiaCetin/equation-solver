@@ -196,3 +196,8 @@ I may update and improve this solver(once I get both time and motivation togethe
 - Systems solving with matrices and Gauss' Algorithm
 
 ## Sources and Special Thanks
+
+- [LL(1) parsing implementation in Python, by gnebehay](https://github.com/gnebehay/parser)
+- [French brief description of parsers](https://thunderbit.com/fr/blog/what-is-parser)
+- [Linear equations reminder, for my solver](https://fr.wikipedia.org/wiki/%C3%89quation_lin%C3%A9aire)
+- [Quadratic equations reminder, for my solver](https://en.wikipedia.org/wiki/Quadratic_formula)
