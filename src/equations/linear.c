@@ -19,6 +19,9 @@ int is_linear(Node* expr){
         case T_ALPHA:
             return 1;
 
+        case T_EQUAL:
+            return is_linear(expr->left) && is_linear(expr->right);
+
         case T_SUM:
         case T_SUB:
             if (expr->right == NULL) {
