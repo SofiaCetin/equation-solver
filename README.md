@@ -126,7 +126,52 @@ You can add your own functions, only if they require one argument of type double
 #ifndef MATH_LIB_H
 #define MATH_LIB_H
 
-#define FUNCTIONS_LIST_LENGTH 13 // <--- Here, add one to avoid 
+#define FUNCTIONS_LIST_LENGTH 13 /* <--- Here, add one to avoid out of range */
+
+/*.........
+.........
+.........*/
+
+Real cfpowl(const Real *args);
+Real cfminl(const Real *args);
+Real cfmaxl(const Real *args);
+Real my_math_function(const Real *args); // <------ add your prototype here
+
+extern const MathFunction FUNCTIONS[];
+
+```
+
+2 - Add your function code and add your function to the table in math_lib.c
+
+```C
+#include "math_lib.h"
+#include <math.h>
+
+/*.........
+..........
+.........*/
+
+Real pi_func(const Real *args{
+    return M_PI;
+}
+
+Real my_math_function(const Real *args{
+    /*..........
+    your code
+    .........*/
+    return value; // <--- value is of Real(double) type
+}
+
+const MathFunction FUNCTIONS[FUNCTIONS_LIST_LENGTH] = {
+    {"arcsin", cfasinl, 1},
+    {"sin", cfsinl, 1},
+    {"arccos", cfacosl, 1},
+    /*..........
+    code
+    ..........*/
+    {"PI", pi_func, 1},
+    {"myMathFunction", my_math_function, 1}
+};
 
 ```
   
