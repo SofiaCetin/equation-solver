@@ -142,5 +142,10 @@ void solve_linear_equation(Node* tree){
         return;
     }
 
-    printf("x = %g\n", -b / a);
+    double result = -b / a;
+    // In IEEE 754, minus can still appear in floating numbers. So we normalize -0 to 0.
+    if (result == 0.0){
+        result = 0.0;
+    }
+    printf("x = %g\n", result);
 }
