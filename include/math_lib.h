@@ -1,7 +1,7 @@
 #ifndef MATH_LIB_H
 #define MATH_LIB_H
 
-#define FUNCTIONS_LIST_LENGTH 11
+#define FUNCTIONS_LIST_LENGTH 10
 
 typedef long double Real;
 
