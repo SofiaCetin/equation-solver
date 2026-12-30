@@ -18,9 +18,6 @@ Real cfsqrtl(const Real *args);
 Real cflogl(const Real *args);
 Real cfexpl(const Real *args);
 Real cffabsl(const Real *args);
-Real cfpowl(const Real *args);
-Real cfminl(const Real *args);
-Real cfmaxl(const Real *args);
 
 extern const MathFunction FUNCTIONS[];
 

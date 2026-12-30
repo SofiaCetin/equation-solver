@@ -47,10 +47,6 @@ Real cffabsl(const Real *args){
     return fabsl(args[0]);
 }
 
-Real pi_func(const Real *args){
-    return M_PI;
-}
-
 /*
 Real cfpowl(const Real *args){
     return powl(args[0], args[1]);
@@ -75,8 +71,7 @@ const MathFunction FUNCTIONS[FUNCTIONS_LIST_LENGTH] = {
     {"sqrt", cfsqrtl, 1},
     {"log", cflogl, 1},
     {"exp", cfexpl, 1},
-    {"abs", cffabsl, 1},
-    {"PI", pi_func, 1}
+    {"abs", cffabsl, 1}
     /* Future implementations note for myself
     (functions with more than 1 arg)
     {"pow", cfpowl, 2},
