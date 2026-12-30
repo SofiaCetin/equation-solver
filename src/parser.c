@@ -47,7 +47,7 @@ void classify_tokens(List l){
 
             case T_ALPHA: {
                 current = parse_alpha(current);
-                if (current->next->type == T_LPAR){
+                if (current->next->type == T_LPAR || current->next->type == T_NUMBER){
                     new_element_at(current, char_to_str('*'), T_OPERAND);
                 }
                 break;
